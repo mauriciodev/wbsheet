@@ -8,7 +8,7 @@ button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var
 button:focus-visible,input:focus-visible,textarea:focus-visible,.node:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header{padding:20px clamp(16px,4vw,40px) 0;max-width:1400px;margin:auto}
+header{padding:20px clamp(16px,4vw,40px) 0;max-width:1800px;margin:auto}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:800;flex:1 1 240px}
 .meta{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
@@ -19,13 +19,13 @@ label.f input{font-size:16px;min-height:44px;padding:0 10px;border:2px solid var
 .mline{display:flex;height:8px;margin-top:18px;border-radius:4px;overflow:hidden}
 .mline i{flex:1}
 
-main{max-width:1400px;margin:auto;padding:16px clamp(16px,4vw,40px) 48px;display:grid;gap:20px}
+main{max-width:1800px;margin:auto;padding:16px clamp(16px,4vw,40px) 48px;display:grid;gap:20px}
 #views{order:-1}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button{border-color:var(--line)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pane[hidden]{display:none}
-@media(min-width:1100px){main{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}#views{order:0}.tabs [data-t=outline]{display:none}#outline{display:block!important}}
+@media(min-width:1100px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}#views{order:0}.tabs [data-t=outline]{display:none}#outline{display:block!important}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .seg{display:inline-flex;border:2px solid var(--ink);border-radius:22px;overflow:hidden}
 .seg button{border:0;border-radius:0;min-height:40px}

@@ -52,7 +52,9 @@ docs/
 
 ## Deploying
 
-The `src` folder is a static site. Netlify or Cloudflare Pages can deploy it from a private repository: set the publish directory to `src` and leave the build command empty.
+The `src` folder is a static site, published to GitHub Pages at <https://mauriciodev.github.io/wbsheet/>. The workflow in `.github/workflows/pages.yml` deploys it on every push to `main`. To set it up once, open the repository's Settings › Pages and set Source to "GitHub Actions".
+
+Netlify or Cloudflare Pages can also deploy it: set the publish directory to `src` and leave the build command empty.
 
 ## Roadmap
 

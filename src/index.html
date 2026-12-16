@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WBSheet</title>
+<meta name="claude:search" content="A work breakdown structure planner. Type tasks as an indented outline first, then add durations and dependencies; the same list draws a WBS tree chart and a Gantt chart and works out start and finish dates. Clean white layout with red, blue, amber and green branch colours like a metro map. Similar to the outline view of Microsoft Project or OpenProj.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+
+<header>
+<div class="top"><h1>WBSheet</h1>
+<div class="meta">
+<label class="f">Project<input id="pname"></label>
+<label class="f">Starts<input id="pstart" type="date"></label>
+<label class="chk"><input id="work" type="checkbox">Skip weekends</label>
+</div></div>
+<div class="mline"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--amber)"></i><i style="background:var(--green)"></i></div>
+</header>
+
+<main>
+<section id="outline" class="pane">
+<div class="bar">
+<div class="seg" role="group" aria-label="Outline mode"><button id="mX" aria-pressed="false">Text</button><button id="mT" aria-pressed="false">Tasks</button><button id="mS" aria-pressed="false">Schedule</button></div>
+</div>
+<div id="txtw">
+<textarea id="txt" spellcheck="false" aria-label="WBS in PlantUML syntax"></textarea>
+<p class="note">PlantUML WBS syntax: <code>*</code> is the project, <code>**</code> a phase, <code>***</code> a work package, and so on. <code>+</code> and <code>-</code> work like <code>*</code>; <code>@startwbs</code> lines are ignored. Durations and dependencies are kept for tasks whose names match.</p>
+</div>
+<div class="bar tools edit">
+<button id="bAdd" class="go">+ Task</button>
+<button id="bOut" title="Outdent (Shift+Tab)">Outdent</button>
+<button id="bIn" title="Indent (Tab)">Indent</button>
+<button id="bUp" title="Move up (Alt+Up)">Up</button>
+<button id="bDn" title="Move down (Alt+Down)">Down</button>
+<button id="bDel">Delete</button>
+<button id="bUndo" title="Ctrl+Z">Undo</button>
+<button id="bRedo" title="Ctrl+Shift+Z">Redo</button>
+</div>
+<p id="samp" hidden>Sample project loaded so you can see the views. Clear it or import your own list.</p>
+<div class="scroll gridw"><table>
+<thead><tr><th class="w-c">WBS</th><th>Task</th><th class="s w-d">Days</th><th class="s w-a">After</th><th class="s w-s">Start</th><th class="s w-s">Finish</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p id="err"></p>
+<p class="note kb">Enter adds a task · Tab and Shift+Tab indent · Alt+↑↓ moves a task with its children · Backspace on an empty task deletes it. In Schedule mode, “After” takes WBS numbers like 1.2, 2.1.</p>
+<div class="bar tools" style="margin-top:14px">
+<label class="fbtn go" for="fOpen">Open file</label><input id="fOpen" type="file" accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.puml,.wsd,.txt" hidden>
+<button id="bXlsx">Save .xlsx</button>
+<button id="bCsv">Save .csv</button>
+<button id="bImp">Paste list</button>
+<button id="bPuml">Copy PlantUML</button>
+<button id="bDio">Copy for draw.io</button>
+<button id="bClr" class="warn">Clear all</button>
+</div>
+<p id="iomsg" role="status" aria-live="polite"></p>
+<p class="note">Open file reads .xlsx, .ods, .csv or PlantUML text, including exports from Microsoft Project or ProjectLibre. Saved spreadsheets keep the outline stars, durations and dependencies, so they open back in unchanged.</p>
+</section>
+
+<section id="views">
+<div class="tabs" role="tablist">
+<button role="tab" data-t="outline">Outline</button>
+<button role="tab" data-t="wbs">WBS chart</button>
+<button role="tab" data-t="gantt">Gantt</button>
+</div>
+
+<div id="wbs" class="pane" hidden><div class="scroll" id="wbsc"></div></div>
+
+<div id="gantt" class="pane" hidden><div id="ganttc"></div></div>
+</section>
+</main>
+
+<dialog id="dImp">
+<h2>Import a task list</h2>
+<p>Paste an indented list (tabs, spaces or bullets set the levels), numbered lines like “1.2 Wireframes”, or a CSV copied from this page. It replaces the current tasks; Undo brings them back.</p>
+<textarea id="tImp" placeholder="Discovery
+  Stakeholder interviews
+  Content audit
+Design
+  Sitemap
+  Wireframes"></textarea>
+<div class="dact"><button id="iCancel">Cancel</button><button id="iGo" class="pri">Replace tasks</button></div>
+</dialog>
+<dialog id="dOut">
+<h2 id="oTitle">Copy this</h2>
+<p id="oHelp">Your browser blocked the clipboard here. Select all and copy.</p>
+<textarea id="tOut" readonly></textarea>
+<div class="dact"><button id="oClose" class="pri">Done</button></div>
+</dialog>
+
+<script src="js/io.js"></script>
+<script src="js/app.js"></script>
+</body></html>

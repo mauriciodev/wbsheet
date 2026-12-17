@@ -36,6 +36,8 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
+In GitHub Desktop, create the tag before you push: in History, right-click the newest unpushed commit, choose Create Tag…, then click Push origin. Desktop sends the tag along with the commit, but a tag added to a commit that is already pushed stays local. Don't use "Draft a new release" on github.com: the workflow makes the release itself, and fails if one already exists for the tag.
+
 ## Features
 
 - **Three outline modes:** Text (PlantUML WBS syntax), Tasks (WBS only) and Schedule (adds days and "after" dependencies)

@@ -1,0 +1,49 @@
+# Builds a downloadable zip of the app (src/ plus README and LICENSE).
+# - Push a tag like v0.1.0: the zip is attached to a new GitHub Release.
+# - Run it by hand (Actions > Package release > Run workflow): the zip is
+#   kept as a workflow artifact only, no release is made.
+name: Package release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zip
+        id: build
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            version="${GITHUB_REF_NAME}"
+          else
+            version="snapshot-${GITHUB_SHA::7}"
+          fi
+          name="wbsheet-${version}"
+          mkdir -p "dist/${name}"
+          cp -r src/. "dist/${name}/"
+          cp README.md LICENSE "dist/${name}/"
+          (cd dist && zip -r -q "${name}.zip" "${name}")
+          echo "name=${name}" >> "$GITHUB_OUTPUT"
+          echo "zip=dist/${name}.zip" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: ${{ steps.build.outputs.zip }}
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "${{ steps.build.outputs.zip }}" \
+            --title "WBSheet ${GITHUB_REF_NAME}" \
+            --generate-notes

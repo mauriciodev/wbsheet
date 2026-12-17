@@ -27,6 +27,15 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Download
+
+Each tagged version has a zip on the [Releases](https://github.com/mauriciodev/wbsheet/releases) page. Unzip it and open `index.html`; nothing needs installing. To make a release, push a tag:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
 ## Features
 
 - **Three outline modes:** Text (PlantUML WBS syntax), Tasks (WBS only) and Schedule (adds days and "after" dependencies)

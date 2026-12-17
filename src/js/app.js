@@ -245,6 +245,16 @@ function showOut(title,help,txt){$('#oTitle').textContent=title;$('#oHelp').text
 async function copy(btn,txt,title,help){const old=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='Copied';setTimeout(()=>btn.textContent=old,1600)}catch(e){showOut(title,help+' Your browser blocked the clipboard, so select all and copy.',txt)}}
 $('#bPuml').onclick=e=>copy(e.currentTarget,'@startwbs\n'+toText()+'\n@endwbs','PlantUML WBS','Paste into any PlantUML editor.');
 $('#bDio').onclick=e=>{copy(e.currentTarget,drawio(),'draw.io XML','In draw.io choose Extras › Edit Diagram, paste over the contents and press OK.')};
+/* draw.io opens a diagram from the URL hash: #R + base64(deflate-raw(encodeURIComponent(xml))).
+   The hash never reaches the server, so the plan stays in the browser. */
+async function dioURL(){
+  const z=new Uint8Array(await new Response(new Blob([encodeURIComponent(drawio())]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+  let b='';for(let i=0;i<z.length;i+=0x8000)b+=String.fromCharCode(...z.subarray(i,i+0x8000));
+  return'https://app.diagrams.net/#R'+encodeURIComponent(btoa(b))}
+$('#bDioOpen').onclick=async()=>{
+  const w=window.open('','_blank'),fall=why=>{if(w)w.close();showOut('draw.io XML',why+' In draw.io choose Extras › Edit Diagram, paste over the contents and press OK.',drawio())};
+  if(!w)return fall('Your browser blocked the new tab, so copy this instead.');
+  try{w.opener=null;w.location.href=await dioURL()}catch(e){fall('This browser cannot build the draw.io link, so copy this instead.')}};
 $('#oClose').onclick=()=>$('#dOut').close();
 let armed=0;$('#bClr').onclick=e=>{const b=e.currentTarget;if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='Clear all'},3000);b.textContent='Tap again to clear';return}
   clearTimeout(armed);armed=0;b.textContent='Clear all';snap();const x={id:uid(),name:'',lvl:0,dur:'',deps:[]};S.tasks=[x];S.name='';cur=x.id;setMode('tasks');syncHead();full({id:x.id,f:'name'})};

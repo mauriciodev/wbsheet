@@ -36,7 +36,7 @@ python3 -m http.server 8000
 - Read-only WBS tree chart and Gantt chart, updated live
 - Keyboard editing: Enter adds a task, Tab and Shift+Tab indent and outdent, Alt+↑/↓ moves a task, plus undo and redo
 - **Spreadsheet driver** (`js/io.js`): open and save `.xlsx` and `.csv` files, and open `.ods` or exports from Microsoft Project or ProjectLibre. Columns are matched by header name, and saved sheets keep the outline stars, durations and dependencies, so files round-trip unchanged. `.xlsx` support uses [SheetJS](https://sheetjs.com), which is loaded from cdnjs on first use.
-- Paste an indented list or PlantUML text, or copy out as PlantUML or draw.io XML (in draw.io, choose Extras › Edit Diagram and paste)
+- Paste an indented list or PlantUML text, copy out as PlantUML or draw.io XML (in draw.io, choose Extras › Edit Diagram and paste), or open the WBS chart straight in draw.io (app.diagrams.net) in a new tab
 
 ## Project layout
 

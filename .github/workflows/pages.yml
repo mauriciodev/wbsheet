@@ -26,8 +26,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Name the artifact per attempt: re-running a run keeps the earlier
+      # attempt's artifact, and deploy-pages fails if two share one name.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: src
+          name: github-pages-${{ github.run_attempt }}
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

@@ -100,8 +100,8 @@ const WBSIO = (() => {
     },
   };
 
-  /* ---- XLSX / XLS / ODS (SheetJS, loaded on first use) ---- */
-  const SHEETJS = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+  /* ---- XLSX / XLS / ODS (SheetJS 0.20.3, bundled in js/vendor, loaded on first use) ---- */
+  const SHEETJS = 'js/vendor/xlsx.full.min.js';
   let libP = null;
   function lib() {
     if (window.XLSX) return Promise.resolve(window.XLSX);
@@ -109,7 +109,7 @@ const WBSIO = (() => {
       const s = document.createElement('script');
       s.src = SHEETJS;
       s.onload = () => ok(window.XLSX);
-      s.onerror = () => { libP = null; no(new Error('Could not load the spreadsheet library. Check the connection and try again.')) };
+      s.onerror = () => { libP = null; no(new Error('Could not load the spreadsheet library (js/vendor/xlsx.full.min.js). Check that the app folder was copied in full.')) };
       document.head.appendChild(s);
     });
   }

@@ -15,7 +15,7 @@ You write the work breakdown structure first, in PlantUML-style syntax or in the
 
 ## Status
 
-Early prototype. It is plain HTML, CSS and JavaScript, with no build step and no dependencies. Plans are kept in the browser's local storage; save to .xlsx or .csv for a copy you own.
+Early prototype. It is plain HTML, CSS and JavaScript, with no build step. Its one library (SheetJS) and its font (Figtree) are bundled, so it works offline. Plans are kept in the browser's local storage; save to .xlsx or .csv for a copy you own.
 
 ## Run it
 
@@ -46,7 +46,7 @@ In GitHub Desktop, create the tag before you push: in History, right-click the n
 - Optional working-days calendar that skips weekends
 - Read-only WBS tree chart and Gantt chart, updated live
 - Keyboard editing: Enter adds a task, Tab and Shift+Tab indent and outdent, Alt+↑/↓ moves a task, plus undo and redo
-- **Spreadsheet driver** (`js/io.js`): open and save `.xlsx` and `.csv` files, and open `.ods` or exports from Microsoft Project or ProjectLibre. Columns are matched by header name, and saved sheets keep the outline stars, durations and dependencies, so files round-trip unchanged. `.xlsx` support uses [SheetJS](https://sheetjs.com), which is loaded from cdnjs on first use.
+- **Spreadsheet driver** (`js/io.js`): open and save `.xlsx` and `.csv` files, and open `.ods` or exports from Microsoft Project or ProjectLibre. Columns are matched by header name, and saved sheets keep the outline stars, durations and dependencies, so files round-trip unchanged. `.xlsx` support uses [SheetJS](https://sheetjs.com) 0.20.3, bundled in `js/vendor/` and loaded on first use.
 - Paste an indented list or PlantUML text, copy out as PlantUML or draw.io XML (in draw.io, choose Extras › Edit Diagram and paste), or open the WBS chart straight in draw.io (app.diagrams.net) in a new tab
 
 ## Project layout
@@ -57,6 +57,8 @@ src/
   css/style.css     styles (light and dark)
   js/io.js          spreadsheet driver: table layout, CSV and XLSX read/write, file save
   js/app.js         data model, scheduling, rendering, editing
+  js/vendor/        SheetJS 0.20.3 (Apache 2.0, see SHEETJS-LICENSE)
+  fonts/            Figtree variable font (SIL OFL, see FIGTREE-OFL.txt)
 docs/
   goals-and-decisions.md   goals, scope, decision log, data model, roadmap
 ```
